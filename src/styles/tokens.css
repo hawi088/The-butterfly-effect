@@ -1,0 +1,27 @@
+:root {
+  --bg-canvas: #070b12;
+  --bg-surface: #0f1623;
+  --bg-elevated: #162032;
+  --bg-input: #0b111c;
+
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.3);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --accent-a: #38bdf8;
+  --accent-b: #f59e0b;
+  --status-running: #22c55e;
+  --status-paused: #eab308;
+  --status-idle: #64748b;
+  --status-completed: #818cf8;
+
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
