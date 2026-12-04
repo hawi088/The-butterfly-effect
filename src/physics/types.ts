@@ -1,8 +1,8 @@
 /**
- * Core physical parameters for an idealized or damped planar double pendulum.
+ * Core physical configuration for an idealized planar double pendulum.
  * All quantities use SI units.
  */
-export interface PendulumParameters {
+export interface PendulumConfig {
   /** Mass of the first bob (kg). */
   readonly m1: number;
   /** Mass of the second bob (kg). */
@@ -13,6 +13,13 @@ export interface PendulumParameters {
   readonly L2: number;
   /** Gravitational acceleration (m/s^2). */
   readonly g: number;
+}
+
+/**
+ * Extended physical parameters including rotational damping coefficients.
+ * Used in later chunks when damping forces are introduced.
+ */
+export interface PendulumParameters extends PendulumConfig {
   /** Linear rotational damping coefficient at pivot 1 (N*m*s/rad). */
   readonly damping1: number;
   /** Linear rotational damping coefficient at joint 2 (N*m*s/rad). */
@@ -36,6 +43,44 @@ export interface PendulumState {
 }
 
 /**
+ * 2D Cartesian point or vector with +x right and +y downward from the fixed pivot.
+ */
+export interface Point2D {
+  readonly x: number;
+  readonly y: number;
+}
+
+/**
+ * Alias preserved for compatibility with downstream module contracts.
+ */
+export type CartesianPoint = Point2D;
+
+/**
+ * Cartesian positions (m) of both point masses relative to the fixed pivot at (0, 0).
+ */
+export interface PendulumPositions {
+  readonly mass1: Point2D;
+  readonly mass2: Point2D;
+}
+
+/**
+ * Cartesian linear velocities (m/s) of both point masses.
+ */
+export interface PendulumVelocities {
+  readonly mass1: Point2D;
+  readonly mass2: Point2D;
+}
+
+/**
+ * Mapping between physical coordinates (m, +y downward) and screen coordinates (px).
+ */
+export interface ScreenTransform {
+  readonly pivotX: number;
+  readonly pivotY: number;
+  readonly pixelsPerMeter: number;
+}
+
+/**
  * Angular accelerations obtained by solving M(q) * q'' = f(q, q').
  */
 export interface AngularAcceleration {
@@ -53,14 +98,6 @@ export interface StateDerivative {
   readonly dTheta2: number;
   readonly dOmega1: number;
   readonly dOmega2: number;
-}
-
-/**
- * 2D Cartesian coordinates with +x right and +y downward from the fixed pivot.
- */
-export interface CartesianPoint {
-  readonly x: number;
-  readonly y: number;
 }
 
 /**
