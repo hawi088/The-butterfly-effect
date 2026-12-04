@@ -23,6 +23,19 @@ export {
   type ParameterBounds,
 } from './constants';
 
+export {
+  calculateKineticEnergy,
+  calculateMechanicalEnergy,
+  calculatePotentialEnergy,
+  calculateTotalEnergy,
+} from './Energy';
+export {
+  calculateAccelerations,
+  calculateStateDerivative,
+  computeForceVector,
+  computeMassMatrix,
+  solveLinearSystem2x2,
+} from './EquationsOfMotion';
 export { calculatePositions, calculateVelocities } from './Kinematics';
 export { toScreenCoordinates, validateScreenTransform } from './Geometry';
 export { validatePendulumConfig, validatePendulumState } from './validation';
