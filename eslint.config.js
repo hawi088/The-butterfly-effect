@@ -76,13 +76,11 @@ export default tseslint.config(
               group: [
                 'react',
                 'react-dom',
-                '@/physics*',
                 '@/simulation*',
                 '@/rendering*',
                 '@/analysis*',
                 '@/components*',
                 '@/app*',
-                '../physics*',
                 '../simulation*',
                 '../rendering*',
                 '../analysis*',
@@ -90,7 +88,7 @@ export default tseslint.config(
                 '../app*',
               ],
               message:
-                'src/numerical must remain a generic ODE integration layer independent of physics, rendering, and UI layers.',
+                'src/numerical must remain an integration layer independent of simulation, rendering, analysis, and UI layers.',
             },
           ],
         },
